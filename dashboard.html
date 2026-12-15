@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SafeRoute Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <style>
         * {
@@ -100,11 +103,11 @@
 
     </div>
 
-    <div class="map-placeholder">
-        <h3>Risk Point Map</h3>
-        <p>Map integration will be added after receiving verified risk-point data.</p>
-    </div>
-
+    <div class="card" style="margin-top: 25px;">
+    <h3>Risk Point Map</h3>
+    <p>Experimental advisory values — not legal speed limits.</p>
+    <div id="map" style="height: 450px; border-radius: 10px;"></div>
+</div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
     <script src="js/dashboard.js"></script>
