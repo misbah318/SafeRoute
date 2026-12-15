@@ -1,0 +1,6 @@
+[
+  {"id":"crossing-01","type":"crossing","label":"SH1 crossing north of Shamirpet (A)","latitude":17.6070516,"longitude":78.5690131,"advisory_speed_kmh":40,"verified":false},
+  {"id":"crossing-02","type":"crossing","label":"SH1 crossing north of Shamirpet (B)","latitude":17.6062381,"longitude":78.5690055,"advisory_speed_kmh":40,"verified":false},
+  {"id":"busstop-01","type":"bus_stop","label":"Shamirpet bus stop","latitude":17.5961168,"longitude":78.5688586,"advisory_speed_kmh":30,"verified":false},
+  {"id":"busstop-02","type":"bus_stop","label":"Shamirpet Police station bus stop","latitude":17.5947464,"longitude":78.5692136,"advisory_speed_kmh":30,"verified":false}
+]
