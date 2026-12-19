@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeRoute Driver</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="driver-page">
+
+    <h1>SafeRoute Driver</h1>
+    <p class="subtitle">Experimental advisory warnings — not legal speed limits.</p>
+
+    <p class="sim-note">
+        Simulation mode generates labelled test data only; it is not real driving
+        evidence. If you use device GPS mode, start it before moving and do not
+        interact with the phone while driving.
+    </p>
+
+    <div id="sr-monitor">
+
+        <div class="readout-grid">
+            <div class="readout">
+                <h3>Current Speed</h3>
+                <div class="value" id="sr-speed">--</div>
+            </div>
+            <div class="readout">
+                <h3>GPS Position</h3>
+                <div class="value small" id="sr-coords">--</div>
+            </div>
+            <div class="readout">
+                <h3>Next Risk Point</h3>
+                <div class="value small" id="sr-nextlabel">--</div>
+            </div>
+            <div class="readout">
+                <h3>Distance / Advisory</h3>
+                <div class="small" id="sr-nextdist">--</div>
+                <div class="small">Advisory: <span id="sr-advisory">--</span></div>
+            </div>
+        </div>
+
+        <div id="sr-banner" class="sr-banner"></div>
+
+        <div class="controls">
+            <select id="sr-mode">
+                <option value="simulation" selected>Simulation mode (test data)</option>
+                <option value="gps">Device GPS (real position)</option>
+            </select>
+            <button class="sr-btn" id="sr-start">Start</button>
+            <button class="sr-btn stop" id="sr-stop">Stop</button>
+            <button class="sr-btn normal" id="sr-normal">Normal speed (25)</button>
+            <button class="sr-btn overspeed" id="sr-over">Overspeed (70)</button>
+        </div>
+
+        <label class="sr-label" for="sr-speedrange">
+            Simulated speed: <span id="sr-speedout">40 km/h</span>
+        </label>
+        <input type="range" id="sr-speedrange" min="10" max="100" value="40" step="5">
+
+        <label class="sr-label">
+            <input type="checkbox" id="sr-voice" checked> Speak overspeed warnings
+        </label>
+
+        <p class="status-line"><b>Status:</b> <span id="sr-status">Loading risk points...</span></p>
+        <p class="status-line"><b>Database:</b> <span id="sr-eventstatus">Idle.</span></p>
+
+    </div>
+
+    <p><a href="dashboard.html">Open the dashboard</a> | <a href="index.html">Home</a></p>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/geo.js"></script>
+    <script src="js/warnings.js"></script>
+    <script src="js/driver.js"></script>
+    <script>SafeRouteDriver.createMonitor(document.getElementById("sr-monitor"));</script>
+
+</body>
+</html>
