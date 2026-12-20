@@ -97,3 +97,4 @@ advisory values, not legal speed limits and not officially safe speeds.
 - The simulation moves a virtual vehicle along a route built through the
   candidate points; it demonstrates logic only and all its events are stored
   with test_mode = true. It is not real driving evidence.
+- Three of the six points (crossing-01, junction-01, curve-01) are known to be mislocated; see docs/point-verification.md.

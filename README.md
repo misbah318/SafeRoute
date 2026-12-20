@@ -29,10 +29,10 @@ Serve the folder over HTTP (browser `fetch` of local JSON does not work from
 `file://`):
 
 ```
-python -m http.server 8020
+python -m http.server 8000
 ```
 
-Then open `http://localhost:8020/index.html`. Real device GPS also requires
+Then open `http://localhost:8000/index.html`. Real device GPS also requires
 HTTPS or localhost, plus location permission.
 
 ## Database
@@ -43,20 +43,30 @@ and the pending candidate seed script live in `docs/sql/`; setup notes are in
 `docs/database-setup.md`. Only the publishable key is used in the browser.
 
 ## Test results
-Automated logic tests (Node.js) covering distance, bearing, next-point-ahead
-selection, warning-zone assumptions, overspeed/normal-speed behaviour,
-duplicate-alert prevention and simulation route coverage all pass; details and
-results are recorded row by row in `docs/test-log.csv`. Anonymous Supabase
-reads and the application insert path are covered there too. Browser-level
-and on-road passenger testing are pending and are not claimed as done.
+- Automated logic tests: `node tests/logic.test.js` covers distance, warning
+  zone, overspeed/normal/unknown-speed rules, one-time alerts with re-arming,
+  and simulation route coverage. All 8 tests pass.
+- Browser simulation (tested 20 Dec 2026): the overspeed warning fired once
+  per approach, the event was saved to Supabase with `test_mode = true`, and
+  the dashboard count and charts updated.
+- Not done: GPS mode on a real device, on-road passenger testing, and a
+  cross-browser/mobile layout check. Details are in `docs/test-log.csv`.
 
 ## Limitations
-- All six current locations are unverified candidates with experimental
-  advisory values; none is a legal speed limit or an officially safe speed.
-- The database risk-point table is not seeded yet; the dashboard therefore
-  shows candidates from `data/risk_points.json`, clearly labelled.
-- Simulation output is labelled test data and is not real driving evidence.
-- Browser GPS may be noisy or unavailable; distances and speeds are approximate.
+- All six locations are unverified candidates with experimental advisory
+  values, not legal speed limits.
+- Member D's map check found `crossing-01`, `junction-01` and `curve-01` are
+  not at the intended SH1 locations (`curve-01` is relabelled as a bend on a
+  secondary road). `crossing-02` is unconfirmed. `busstop-01` and
+  `busstop-02` match OpenStreetMap but are not marked verified pending team
+  approval.
+- If the browser gives no GPS speed, warnings are paused. The app does not
+  estimate speed.
+- The `risk_points` table is not seeded, so the dashboard shows local
+  candidates, clearly labelled.
+- Simulation output is labelled test data, not real driving evidence. At high
+  simulated speeds a warning can fire closer than the zone edge because
+  positions update once per second.
 - This is an advisory prototype, not a certified driver-assistance system.
 
 ## Team contributions

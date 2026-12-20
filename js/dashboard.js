@@ -253,7 +253,7 @@
                 },
                 y: {
                     beginAtZero: true,
-                    ticks: { color: "#8295ad" },
+                    ticks: { color: "#8295ad", precision: 0 },
                     grid: { color: "rgba(130,149,173,0.10)" }
                 }
             }

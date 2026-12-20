@@ -9,7 +9,7 @@ show identifiable people or number plates.
 - Test stretch: SH1 through Shamirpet, chosen for its crossings, bus stops,
   bend and junction, where vehicle speed matters.
 - Say plainly: advisory values are experimental team estimates, not legal
-  speed limits, and none of the six locations is verified yet.
+  speed limits, and none of the six locations is verified yet, and three are known to be mislocated.
 
 ## 0:20–1:30 — Working application
 1. Open `index.html`, then `driver.html`. Point out the Start/Stop control and
