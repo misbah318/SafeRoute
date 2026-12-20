@@ -719,3 +719,303 @@ body.dashboard-page {
     }
 }
 .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9); }
+
+/* ==========================================
+   SAFEROUTE DRIVER PAGE
+   Driver-only mobile-friendly styles
+   (Scoped strictly to body.driver-page so
+    dashboard.html is completely unaffected)
+========================================== */
+
+body.driver-page {
+    --bg: #080f1c;
+    --panel: #101e31;
+    --panel-strong: #14243a;
+    --border: rgba(117, 164, 198, 0.2);
+    --muted: #96abc4;
+    --text: #e8f3ff;
+    --cyan: #00e5ff;
+    --green: #39ff88;
+    --amber: #ffae35;
+    --danger: #ff4568;
+
+    margin: 0;
+    padding: 24px 16px 40px;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top center, rgba(0, 229, 255, 0.08), transparent 45%),
+        var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+.driver-page * {
+    box-sizing: border-box;
+}
+
+.driver-page > h1,
+.driver-page > p,
+.driver-page > #sr-monitor {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.driver-page > h1 {
+    margin-top: 4px;
+    margin-bottom: 6px;
+    font-size: clamp(1.85rem, 5vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.driver-page .subtitle {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+.driver-page .sim-note {
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    background: rgba(255, 174, 53, 0.1);
+    border: 1px solid rgba(255, 174, 53, 0.35);
+    border-left: 4px solid var(--amber);
+    border-radius: 10px;
+    color: #ffe3b0;
+    font-size: 0.95rem;
+}
+
+.driver-page #sr-monitor {
+    background: linear-gradient(145deg, #111f33, #0c1726);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.driver-page .readout-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.driver-page .readout {
+    background: #0b1728;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.driver-page .readout h3 {
+    margin: 0 0 10px;
+    color: #8da4bd;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.driver-page .readout .value {
+    color: var(--cyan);
+    font-size: clamp(1.75rem, 5vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.15;
+    word-break: break-word;
+}
+
+.driver-page .readout .small,
+.driver-page .readout .value.small {
+    color: #e2efff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.driver-page #sr-nextdist {
+    color: var(--cyan);
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.driver-page #sr-advisory {
+    color: var(--amber);
+    font-weight: 800;
+}
+
+.driver-page .sr-banner {
+    display: none;
+    margin: 16px 0;
+    padding: 16px;
+    background: rgba(255, 69, 104, 0.16);
+    border: 2px solid var(--danger);
+    border-radius: 12px;
+    color: #ffd6de;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-align: center;
+    box-shadow: 0 0 22px rgba(255, 69, 104, 0.25);
+}
+
+.driver-page .sr-banner.visible {
+    display: block;
+}
+
+.driver-page .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.driver-page #sr-mode {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: #0b1728;
+    color: #ffffff;
+    border: 1px solid #2d4866;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.driver-page .sr-btn {
+    min-height: 50px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: #087c9b;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.driver-page .sr-btn:hover {
+    filter: brightness(1.18);
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
+}
+
+.driver-page .sr-btn:active {
+    transform: scale(0.98);
+}
+
+.driver-page .sr-btn.stop {
+    background: #43536a;
+}
+
+.driver-page .sr-btn.normal {
+    background: #087d53;
+}
+
+.driver-page .sr-btn.overspeed {
+    background: #b52e49;
+}
+
+.driver-page .sr-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 8px;
+    color: #c5d6e8;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.driver-page #sr-speedout {
+    color: var(--cyan);
+    font-weight: 800;
+}
+
+.driver-page input[type="range"] {
+    width: 100%;
+    height: 36px;
+    margin: 0 0 10px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
+
+.driver-page input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+.driver-page .status-line {
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    background: #0b1728;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: #c5d6e8;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.driver-page .status-line b {
+    color: #ffffff;
+}
+
+.driver-page > p:last-of-type {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.driver-page > p:last-of-type a {
+    display: inline-block;
+    margin: 4px 6px;
+    padding: 10px 16px;
+    color: var(--cyan);
+    text-decoration: none;
+    background: #101e31;
+    border: 1px solid rgba(0, 229, 255, 0.28);
+    border-radius: 9px;
+    font-weight: 700;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.driver-page > p:last-of-type a:hover {
+    background: #192e49;
+    color: #ffffff;
+}
+
+.driver-page :is(button, select, input, a):focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    body.driver-page {
+        padding: 16px 12px 32px;
+    }
+
+    .driver-page #sr-monitor {
+        padding: 14px;
+    }
+
+    .driver-page .readout-grid,
+    .driver-page .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-page .readout {
+        min-height: 92px;
+    }
+}
+
