@@ -50,7 +50,7 @@ and the pending candidate seed script live in `docs/sql/`; setup notes are in
   per approach, the event was saved to Supabase with `test_mode = true`, and
   the dashboard count and charts updated.
 - Not done: GPS mode on a real device, on-road passenger testing, and a
-  cross-browser/mobile layout check. Details are in `docs/test-log.csv`.
+  cross-browser check. Details are in `docs/test-log.csv`.
 
 ## Limitations
 - All six locations are unverified candidates with experimental advisory
