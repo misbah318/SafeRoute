@@ -44,7 +44,7 @@ Stores anonymous overspeed warning events.
 ## 4. Schema and seed scripts
 Reference SQL lives in `docs/sql/`:
 - `01_schema.sql` — table definitions (reference copy; the tables already exist).
-- `02_policies.sql` — RLS policies (reference copy of the active policies).
+- `02_policies.sql` — RLS policies (reference copy; incomplete, see section 8).
 - `03_seed_risk_points.sql` — inserts the six candidate points with
   `verified = false`, idempotent via `ON CONFLICT (id) DO NOTHING`.
   **Not executed yet; requires team approval before running in Supabase.**
@@ -59,18 +59,37 @@ event insert, verified-point fetch, recent-event fetch, exact counts).
 
 Pages: `driver.html`, `dashboard.html`, `index.html`.
 
-## 6. Current database state (verified by read-only REST queries, 19 Dec 2026)
-- Anonymous SELECT of `risk_points` succeeds (HTTP 200) and returns 0 rows:
-  the table is not seeded yet, and the read policy exposes verified rows only.
-- `speed_events` contains 1 row: the manual insert test from 14 Dec 2026
-  (test_mode = true, risk_point_id NULL). It proves the anonymous insert path
-  and RLS insert policy work.
-- All six candidate locations remain unverified candidates in
-  `data/risk_points.json`; none has been marked verified.
+## 6. Current database state
+- Anonymous SELECT of `risk_points` succeeds and returns 0 rows: the table is
+  not seeded, and the read policy exposes verified rows only (read-only check,
+  19 Dec 2026).
+- `speed_events` held 1 row on 19 Dec 2026 (manual insert test of 14 Dec). On
+  20 Dec 2026 the dashboard showed 5 test-mode events after browser simulation
+  runs, saved through the application code path.
+- All six candidate locations remain unverified in `data/risk_points.json`.
 
 ## 7. Testing performed
-- Anonymous read queries against both tables: successful (see Section 6).
-- Anonymous test-mode insert: successful (existing 14 Dec row).
-- Event insert from the application code path (`SafeRouteDB.insertSpeedEvent`)
-  and dashboard refresh after insert: pending browser-level testing once the
-  team approves running the seed or accepts candidate-driven simulation.
+- Anonymous read queries against both tables: successful.
+- Event insert from `SafeRouteDB.insertSpeedEvent` during browser simulation at
+  70 km/h: successful ("Test event saved to Supabase (test_mode = true)").
+- Dashboard count and charts updated after the inserts (1 to 5 events).
+- Not done: GPS-mode events, seeding `risk_points`, any change to policies.
+
+## 8. Policy review (20 Dec 2026, read-only)
+- The repository documents two policies: anonymous read of verified
+  `risk_points`, and anonymous insert into `speed_events` only when
+  `test_mode = true`.
+- The dashboard reads `speed_events` as an anonymous user, so the live project
+  must also have a read policy on `speed_events`. It is not in
+  `docs/sql/02_policies.sql`. Its name and rule are to be confirmed in the
+  Supabase dashboard and added to the reference file.
+- `02_policies.sql` was NOT run. Live policy names are unconfirmed; if they
+  differ, re-running would add duplicate permissive policies, which combine
+  with OR.
+- `01_schema.sql` sets `test_mode` default to false; the live default is to be
+  confirmed. The application always sends `test_mode = true`.
+- Anyone holding the publishable key can insert `test_mode = true` rows with
+  no rate limit. Acceptable for a prototype, not for production.
+- `03_seed_risk_points.sql` was NOT run. It is non-destructive, but it would
+  not change the dashboard (the read policy hides unverified rows), and it
+  still holds the old `curve-01` label and three mislocated points.

@@ -77,8 +77,7 @@ A below-advisory-speed approach never produces a warning, by construction.
 Each risk point fires at most once per approach. The alert state for a point
 re-arms only after the vehicle is more than `zone + 150 m` beyond it, so a
 second approach can warn again but a single approach cannot repeat. The
-database insert helper additionally skips an insert while an identical insert
-is still in flight.
+database insert helper has a minor in-flight guard keyed on risk point and event time; one-time alerting is done by the alert manager.
 
 ## 6. Curve-radius model
 
