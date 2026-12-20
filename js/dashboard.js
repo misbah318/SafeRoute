@@ -181,9 +181,9 @@
         }).setView([17.595, 78.571], 13);
 
         L.tileLayer(
-            "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
             {
-                attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+                attribution: '&copy; OpenStreetMap contributors',
                 subdomains: "abcd",
                 maxZoom: 20
             }
