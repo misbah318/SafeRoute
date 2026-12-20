@@ -941,6 +941,7 @@ body.driver-page {
 
 .driver-page input[type="range"] {
     width: 100%;
+    max-width: none;
     height: 36px;
     margin: 0 0 10px;
     accent-color: var(--cyan);
