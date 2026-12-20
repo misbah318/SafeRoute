@@ -55,11 +55,7 @@ and the pending candidate seed script live in `docs/sql/`; setup notes are in
 ## Limitations
 - All six locations are unverified candidates with experimental advisory
   values, not legal speed limits.
-- Member D's map check found `crossing-01`, `junction-01` and `curve-01` are
-  not at the intended SH1 locations (`curve-01` is relabelled as a bend on a
-  secondary road). `crossing-02` is unconfirmed. `busstop-01` and
-  `busstop-02` match OpenStreetMap but are not marked verified pending team
-  approval.
+- Member D's map check (OpenStreetMap, 20 Dec 2026): `busstop-01` and `busstop-02` match the map; `junction-01` was moved to the mapped side-road junction on SH1 northbound; no crossing is mapped at `crossing-01` (the pin is on a temple access road) or `crossing-02` (a side-road junction); and no sharp bend was found on SH1 for `curve-01`, which is relabelled as a bend on a secondary road. None has had a field check, so all six stay unverified.
 - If the browser gives no GPS speed, warnings are paused. The app does not
   estimate speed.
 - The `risk_points` table is not seeded, so the dashboard shows local

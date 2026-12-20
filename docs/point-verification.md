@@ -22,3 +22,11 @@ General note for A: SH1 is a divided road (two carriageways) along this stretch,
 - junction-01: the pin is 2 m from an SH1 vertex, but the export has no side-road junction near it (nearest listed is about 400 m north). The side road seen in the map check is not in the export. It was later located on the OpenStreetMap map and the pin was moved to it (see the table).
 - curve-01: the nearest SH1 vertex is 270 m away. The largest direction change at any SH1 vertex in the export is about 6 degrees, so no sharp SH1 bend was found.
 - This cross-check changed no coordinates; junction-01 was moved afterwards, see the table. All six points remain verified = false.
+
+## Final map check (20 Dec 2026, OpenStreetMap, no field check)
+- busstop-01, busstop-02: match the map.
+- junction-01: moved to the side-road junction on SH1 northbound (17.58410, 78.57388).
+- crossing-01: no crossing mapped at the pin; the pin is on the temple access road next to the lake.
+- crossing-02: the pin is at a side-road junction; no crossing is mapped.
+- curve-01: SH1 only curves gently here (the road data shows at most about 6 degrees at any vertex), so no sharp SH1 bend was found. The point stays a candidate on a secondary road.
+- All six points remain verified = false until a field check is done.
