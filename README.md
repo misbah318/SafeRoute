@@ -50,7 +50,7 @@ and the pending candidate seed script live in `docs/sql/`; setup notes are in
   per approach, the event was saved to Supabase with `test_mode = true`, and
   the dashboard count and charts updated.
 - Not done: GPS mode on a real device, on-road passenger testing, and a
-  cross-browser check. Details are in `docs/test-log.csv`.
+  cross-browser check. Dashboard mobile layout was checked in Chrome device mode (see T-016). Details are in `docs/test-log.csv`.
 
 ## Limitations
 - All six locations are unverified candidates with experimental advisory
@@ -78,4 +78,4 @@ and the pending candidate seed script live in `docs/sql/`; setup notes are in
   `docs/test-log.csv`, `docs/demo-script.md`, README evidence section.
 
 ## Demo
-Two-minute demonstration script: `docs/demo-script.md`. Video link: pending.
+Two-minute demonstration script: `docs/demo-script.md`. Video link: https://drive.google.com/file/d/1KgERtTEm_wSXjQ7aTLZ6OszjFIcfdW7e/view?usp=drive_link.
