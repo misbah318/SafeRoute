@@ -15,3 +15,9 @@ Missing from the file:
 - None found yet. Only the 6 listed points were checked. The map check did not look for schools.
 
 General note for A: SH1 is a divided road (two carriageways) along this stretch, so each point should say which carriageway it is on.
+## Road-data cross-check (20 Dec 2026, from data/osm_roads.json)
+- crossing-01: the pin is 24 m from the nearest SH1 vertex, which is a junction with an unclassified side road (17.607057, 78.569238). This is consistent with the pin being on a side road. The export has no crossing nodes, so no crossing location can be derived from it.
+- crossing-02: the pin is on an SH1 vertex; a side-road junction is 14 m away (17.606354, 78.568951). It may be a side-road junction and not a crossing. Field check still needed.
+- junction-01: the pin is 2 m from an SH1 vertex, but the export has no side-road junction near it (nearest listed is about 400 m north). The side road seen in the map check is not in the export.
+- curve-01: the nearest SH1 vertex is 270 m away. The largest direction change at any SH1 vertex in the export is about 6 degrees, so no sharp SH1 bend was found.
+- No coordinates were changed. All six points remain verified = false.
