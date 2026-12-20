@@ -13,3 +13,4 @@ T-011,2026-12-20 11:00,n/a,n/a,automated-node-unit-test,n/a,n/a,n/a,n/a,n/a,n/a,
 T-012,2026-12-20 11:10,crossing-02,crossing,browser-simulation,70,40,38,n/a,yes,n/a,Dashboard live panel at 70 km/h: warning banner showed once for crossing-02 at 38 m and the page reported the event saved to Supabase with test_mode = true. Spoken alert not independently confirmed. PASS.
 T-013,2026-12-20 11:20,n/a,n/a,browser-dashboard,n/a,n/a,n/a,n/a,n/a,n/a,Dashboard warning-event count rose from 1 to 5 after repeated simulation runs; Speed vs Advisory chart drew the saved events; Warning Trend Y-axis shows whole numbers. PASS.
 T-014,2026-12-20 11:30,n/a,n/a,gps-mode,n/a,n/a,n/a,n/a,n/a,n/a,Not tested. GPS mode and on-road testing not done. NOT RUN.
+T-015,2026-12-20 13:00,crossing-01,crossing,browser-simulation,25,40,n/a,n/a,no,n/a,Dashboard live panel at 25 km/h: no warning banner and no database event while approaching and passing the first points. PASS.
