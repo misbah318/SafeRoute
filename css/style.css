@@ -719,3 +719,15 @@ body.dashboard-page {
     }
 }
 .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9); }
+
+/* Driver page layout */
+body.driver-page { max-width: 900px; margin: 0 auto; padding: 24px 20px 40px; }
+body.driver-page .subtitle { color: #8295ad; }
+body.driver-page .sim-note { color: #8295ad; font-size: 0.9rem; }
+body.driver-page .readout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0; }
+body.driver-page .readout { background: #101e31; border: 1px solid rgba(117,164,198,0.2); border-radius: 14px; padding: 16px 18px; }
+body.driver-page .readout h3 { margin: 0 0 8px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8295ad; }
+body.driver-page .readout .value { font-size: 1.6rem; font-weight: 700; color: #00e5ff; }
+body.driver-page .readout .value.small { font-size: 1rem; }
+body.driver-page .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+body.driver-page a { color: #00e5ff; }
