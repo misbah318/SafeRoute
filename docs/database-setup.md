@@ -44,7 +44,7 @@ Stores anonymous overspeed warning events.
 ## 4. Schema and seed scripts
 Reference SQL lives in `docs/sql/`:
 - `01_schema.sql` — table definitions (reference copy; the tables already exist).
-- `02_policies.sql` — RLS policies (reference copy of the active policies).
+- `02_policies.sql` — RLS policies (reference copy; incomplete, see section 8).
 - `03_seed_risk_points.sql` — inserts the six candidate points with
   `verified = false`, idempotent via `ON CONFLICT (id) DO NOTHING`.
   **Not executed yet; requires team approval before running in Supabase.**
